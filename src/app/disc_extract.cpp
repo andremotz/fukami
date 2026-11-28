@@ -35,6 +35,22 @@ namespace fukami::disc {
 namespace detail {
 namespace {
 
+#if defined(RRV_EDITION_PAL)
+// Ridge Racer V (Europe, SCES-50000). R5.STR is not read by the game's file search and is left on the disc,
+// as the USA profile does.
+constexpr ExpectedFile kRr5Files[] = {
+    {"IOPRP15.IMG", 82741, "d265e934cbe50de4b82d24dc67e629430676dce469890bd41ad3d824cee1485f"},
+    {"MCMAN.IRX", 69589, "546a6afcd3b15d08158d5de1243f84f129af4e86bd4bf507adfb6a070e332fb9"},
+    {"MCSERV.IRX", 5829, "55541207ebb75b04feb75ee363c264adf55f8cefff2528dc9acc5e0c3b88b933"},
+    {"PADMAN.IRX", 39629, "3570d7619f69c2687ad5cde26dd07374300a2a02f92c53bff877dd31a484c6ef"},
+    {"R5.ALL", 481452032, "302bc504fdc66ef8fac11a670b82e1a29aacc602f9f6222db29ceb7d774c5cea"},
+    {"RSPU2DRV.IRX", 136157, "9e4063dc76d8c21eea7e06aca8ec8b132731f8323d7787851d979a6c6dfac133"},
+    {"SCES_500.00", 1330140, "d0891738a1bd7626acdad190a8d2f79d2ea6b21a85d66220718b4eb83c449c54"},
+    {"SIO2MAN.IRX", 8317, "d86c1c84564bfb3d6a06ad0f851e0c3af8a8045d8e2e692b5e4cf0327ea1ebb1"},
+    {"SYSTEM.CNF", 56, "64680a3a68e99abe37362cd22be81906a67ab8e094c770096a4a95ccd6e72b1f"},
+};
+constexpr std::string_view kBoot = "cdrom0:\\sces_500.00;1";
+#else
 constexpr ExpectedFile kRr5Files[] = {
     {"IOPRP15.IMG", 82741, "d265e934cbe50de4b82d24dc67e629430676dce469890bd41ad3d824cee1485f"},
     {"MCMAN.IRX", 69589, "546a6afcd3b15d08158d5de1243f84f129af4e86bd4bf507adfb6a070e332fb9"},
@@ -46,6 +62,8 @@ constexpr ExpectedFile kRr5Files[] = {
     {"SLUS_200.02", 1295332, "fb5b4d3f6d74384cee9da4c8b954b40a0205da0a9ae7db9e68d670156f5e706f"},
     {"SYSTEM.CNF", 56, "5fa5bdb8c34d8432869749baa3f63aa86b79d90cbdd345af3ff2d89947dca4de"},
 };
+constexpr std::string_view kBoot = "cdrom0:\\slus_200.02;1";
+#endif
 
 constexpr uint32_t kMaxDirBytes = 4u << 20;  // sanity cap for the root directory extent
 constexpr uint32_t kMaxCnfBytes = 4096;
@@ -321,7 +339,7 @@ bool writeAll(int fd, const uint8_t* p, size_t n, int& err)
 // ---------------------------------------------------------------------------
 const Profile& rr5UsaProfile()
 {
-    static const Profile p{kRr5Files, "cdrom0:\\slus_200.02;1"};
+    static const Profile p{kRr5Files, kBoot};
     return p;
 }
 

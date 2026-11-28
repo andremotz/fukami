@@ -7,5 +7,6 @@
  "references": "config/editions/pal",
  "rand_stub": "rand@0x002D7F48",
  "rand_stub_decl": "void sub_002D7F48_0x2d7f48(uint8_t* rdram, R5900Context* ctx, PS2Runtime* runtime);",
- "native_functions": "config/editions/pal/native-functions.txt"
+ "native_functions": "config/editions/pal/native-functions.txt",
+ "disc_folder": "disc-pal"
 }
