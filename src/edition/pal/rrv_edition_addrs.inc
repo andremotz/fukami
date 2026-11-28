@@ -42,6 +42,18 @@
 {0x222d60u, 0x222da0u},  // entry, hash
 {0x222d98u, 0x222dd8u},  // entry, hash
 {0x222eb8u, 0x222ef8u},  // entry, mapping
+{0x22316cu, 0x2231acu},  // mid, mapping
+{0x2231bcu, 0x2231fcu},  // mid, mapping
+{0x22328cu, 0x2232ccu},  // mid, mapping
+{0x223390u, 0x2233d0u},  // mid, mapping
+{0x22349cu, 0x2234dcu},  // mid, mapping
+{0x2235c4u, 0x223604u},  // mid, mapping
+{0x2236f4u, 0x223734u},  // mid, mapping
+{0x223858u, 0x223898u},  // mid, mapping
+{0x2239c4u, 0x223a04u},  // mid, mapping
+{0x223b2cu, 0x223b6cu},  // mid, mapping
+{0x223c90u, 0x223cd0u},  // mid, mapping
+{0x223d74u, 0x223db4u},  // mid, mapping
 {0x223e98u, 0x223ed8u},  // entry, hash
 {0x226eb0u, 0x226ef0u},  // entry, mapping
 {0x227f80u, 0x227fc0u},  // mid, mapping
@@ -128,6 +140,7 @@
 {0x2e2200u, 0x2e4200u},  // data, section
 {0x2f2a28u, 0x2f4a90u},  // data, content
 {0x2f5460u, 0x2f7470u},  // data, content
+{0x31e930u, 0x321f30u},  // data, content
 {0x332d48u, 0x33b348u},  // data, data-hash
 {0x332d4cu, 0x33b34cu},  // data, data-hash
 {0x332f80u, 0x33b580u},  // data, interpolated
@@ -195,6 +208,7 @@
 {0x1de0d20u, 0x1de9520u},  // data, data-hash
 {0x1de0e14u, 0x1de9614u},  // data, data-hash
 {0x1de0e30u, 0x1de9630u},  // data, data-hash
+{0x1de64a0u, 0x1deeca0u},  // data, interpolated
 {0x1df8460u, 0x1e00c60u},  // data, interpolated
 {0x1df8464u, 0x1e00c64u},  // data, interpolated
 {0x1e24e80u, 0x1e2d680u},  // data, interpolated

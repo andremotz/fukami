@@ -24,11 +24,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# The shared hand-written sources that name guest addresses (src/product/rr5_car_builder.h is not
-# listed: its features stay off on editions without proven car-builder addresses, ADR-0002;
-# game_overrides.cpp belongs to another game).
+# The shared hand-written sources that name guest addresses (game_overrides.cpp belongs to another
+# game and is not listed).
 FILES = [
-    'src/product/patches.cpp', 'src/product/main_product.cpp', 'src/hle/vu0_math.cpp', 'src/hle/spu2.cpp',
+    'src/product/patches.cpp', 'src/product/rr5_car_builder.h', 'src/product/main_product.cpp', 'src/hle/vu0_math.cpp', 'src/hle/spu2.cpp',
     'src/hle/fp_math.cpp', 'src/hle/rrv_hle.h',
     'third_party/ps2recomp/ps2xRuntime/include/ps2_runtime.h',
     'third_party/ps2recomp/ps2xRuntime/include/rrv_temporal_owner.h',
@@ -165,7 +164,9 @@ def add_include(text: str, include: str) -> str:
     lines = text.split('\n')
     last = max((i for i, l in enumerate(lines[:80]) if l.startswith('#include')), default=None)
     if last is None:
-        last = next(i for i, l in enumerate(lines) if l.startswith('#pragma once'))
+        last = next((i for i, l in enumerate(lines) if l.startswith('#pragma once')), None)
+        if last is None:  # a fragment included by another source (rr5_car_builder.h by patches.cpp)
+            return text
     lines.insert(last + 1, include.rstrip('\n'))
     return '\n'.join(lines)
 
