@@ -1,6 +1,6 @@
 # Fukami for the PAL release (Ridge Racer V, Europe, SCES-50000)
 
-This branch runs the European release of Ridge Racer V (SCES-50000, boot file `SCES_500.00`). The USA build is unchanged. A build is always for **one** edition. The edition comes from the game code you generate: the generator writes it into `generated/rr5/source-manifest.json`, and CMake picks it up (`RRV_EDITION`).
+Fukami also runs the European release of Ridge Racer V (SCES-50000, boot file `SCES_500.00`). The USA build is unchanged. A build is always for **one** edition. The edition comes from the game code you generate: the generator writes it into `generated/rr5/source-manifest.json`, and CMake picks it up (`RRV_EDITION`).
 
 **What works:**
 - Language selection, menus and races.
@@ -26,8 +26,7 @@ Their guest addresses are not yet proven for PAL, so the build refuses those swi
 ## Build
 
 ```sh
-git clone https://github.com/andremotz/fukami.git && cd fukami
-git checkout pal
+git clone https://github.com/danisandoval/fukami.git && cd fukami
 
 # 1. Dependencies (once)
 python3 scripts/prepare_dependencies.py --prepare
@@ -43,13 +42,14 @@ python3 scripts/fukami_generate.py --edition pal --elf /path/to/SCES_500.00
 # 4. Build the runtime (the first build includes about 10 minutes for the PCSX2 bridge)
 scripts/build_fukami_runtime.sh HEAD fukami-pal pal
 
-# 5. Make the app
-python3 scripts/package_fukami_app.py --runtime fukami-pal --zip
+# 5. Make the app (the icon needs Pillow)
+python3 -m venv build/venv-pkg && build/venv-pkg/bin/pip install pillow
+build/venv-pkg/bin/python scripts/package_fukami_app.py --runtime fukami-pal --zip
 ```
 
 Step 3 checks the ELF and all 1881 generated files against `config/editions/pal/`. A different disc or a different generator version stops there.
 
-The app is written to `local/app/<VERSION>/Fukami.app`. On first launch:
+The app is written to `local/app/<VERSION>/Fukami.app`. It runs on the macOS it was built on, or newer; set `FUKAMI_MACOS_TARGET` for step 4 to support older versions. **Do not pass the app or the zip on**: they contain code compiled from the game. Everyone builds their own from their own disc. On first launch:
 1. Pick your `.cue` or CHD.
 2. The app checks the nine game files and unpacks them to `~/Library/Application Support/Fukami/disc-pal/`.
 3. Saves go to `mc-pal/`, separate from a USA installation.

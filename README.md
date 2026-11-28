@@ -9,7 +9,7 @@ It is **not an emulator** and it cannot run any other game.
 > dumped from a disc you own. Fukami is not affiliated with, authorised or endorsed by Bandai Namco or Sony.
 > See [LEGAL.md](LEGAL.md).
 
-> **PAL edition (this fork):** the European release (SCES-50000) builds from the `pal` branch; see
+> **PAL edition:** the European release (SCES-50000) can be built from source; see
 > [docs/pal/README.md](docs/pal/README.md).
 
 ## Features
@@ -55,7 +55,9 @@ game files and will not link to them.
 
 ## Known issues
 
-- Only the USA release is supported (`SLUS_200.02`; the app checks the disc's SHA-256 hashes).
+- Releases are for the USA disc (`SLUS_200.02`; the app checks the disc's SHA-256 hashes). The European release
+  (`SCES_500.00`) is supported when built from source with `--edition pal` ([docs/pal/README.md](docs/pal/README.md));
+  on PAL, car LOD and the car depth tie stay off for now.
 - A long live session with many cars on screen stalled in one early test (a replay of the same session ran fine);
   the cause is not identified yet.
 - Steam Deck: the first 10-15 seconds of a race (the start area) can dip below 60 fps, mostly with scenery draw distance above 0 (the default). The start sections draw many more course strips than the rest of the lap; this is the game's own data, not a setting you can fix.

@@ -124,8 +124,7 @@
 
 ### WI-12 Upstream: maintainer issue, then PR
 
-- Draft the issue: scope, ADR-0001, the evidence numbers, an offer to coordinate with the JP fork.
-- Post it only with the user's approval. Open the PR from `andremotz/fukami`, also only with approval.
+- Issue with the scope, ADR-0001 and the evidence numbers, and an offer to coordinate with the JP fork; then this PR.
 - **Accept:** the issue is posted and the PR is opened. Each step needs the user's explicit OK.
 
 ### WI-13 Upstream: macOS build gaps (Qt UI flag, FFmpeg 9, missing brew deps)
