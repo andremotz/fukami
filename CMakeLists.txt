@@ -48,6 +48,8 @@ elseif(NOT RRV_EDITION STREQUAL "usa")
     message(FATAL_ERROR "RRV_EDITION must be usa or pal, not '${RRV_EDITION}'")
 endif()
 message(STATUS "Fukami game edition: ${RRV_EDITION}")
+# rrv_edition.h (RRV_ADDR / RRV_GP) for every target, the runtime in third_party included.
+include_directories("${CMAKE_SOURCE_DIR}/src/edition")
 
 option(RRV_BUILD_DIAGNOSTIC_RUNTIME
     "Build the legacy rrv-recomp diagnostic runtime (requires local ELF and PS2Recomp)" OFF)

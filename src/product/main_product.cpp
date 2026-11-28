@@ -35,6 +35,7 @@
 #include <string>
 #include <thread>
 #include <vector>
+#include "rrv_edition.h"  // RRV_ADDR / RRV_GP (game edition profile)
 
 namespace
 {
@@ -400,7 +401,7 @@ Gate1FieldService gate1ServiceNextField(PS2Runtime &runtime)
     gate1SetArgument(setVsyncContext, 4, kGate1VsyncFlag);
     gate1SetArgument(setVsyncContext, 5, kGate1VsyncTick);
     constexpr uint32_t kGate1VblankStartCause = 2u;
-    constexpr uint32_t kGate1VblankHandler = 0x200100u;
+    constexpr uint32_t kGate1VblankHandler = RRV_ADDR(0x200100u);
     std::vector<Gate1VblankObservation> vblankObservations;
     {
         std::lock_guard<std::mutex> lock(g_gate1VblankMutex);
