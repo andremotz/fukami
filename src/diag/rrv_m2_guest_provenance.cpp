@@ -5,6 +5,7 @@
 #include <atomic>
 #include <cstdint>
 #include <limits>
+#include "rrv_edition.h"  // RRV_ADDR / RRV_GP (game edition profile)
 
 namespace rrv::m2guest
 {
@@ -17,7 +18,7 @@ constexpr uint32_t kEntryRetained = 1u;
 constexpr uint32_t kUnknownEntry = 2u;
 constexpr uint32_t kNormalFinish = 4u;
 constexpr uint32_t kAborted = 8u;
-constexpr uint32_t kHelperTarget = 0x0021e698u;
+constexpr uint32_t kHelperTarget = RRV_ADDR(0x0021e698u);
 constexpr uint32_t kHelperInputBytes = 8u;
 constexpr uint32_t kRdramBytes = 0x02000000u;
 constexpr uint32_t kHelperInput20 = 0x20u;
@@ -54,8 +55,8 @@ bool active() noexcept
 
 bool selectedTarget() noexcept
 {
-    return g_currentTarget == 0x0021df9cu || g_currentTarget == 0x00295e38u ||
-           g_currentTarget == 0x0029c460u;
+    return g_currentTarget == RRV_ADDR(0x0021df9cu) || g_currentTarget == RRV_ADDR(0x00295e38u) ||
+           g_currentTarget == RRV_ADDR(0x0029c460u);
 }
 
 uint32_t livePc() noexcept
@@ -332,9 +333,9 @@ void controlInputs(uint32_t target, uint32_t s0, uint32_t s1, uint64_t s7,
 {
     const uint64_t id = g_currentDispatch;
     if (id == kUnknownId || !active() || target != g_currentTarget ||
-        (target != 0x00295e38u && target != 0x0029c460u))
+        (target != RRV_ADDR(0x00295e38u) && target != RRV_ADDR(0x0029c460u)))
         return;
-    const uint32_t validMask = target == 0x00295e38u ? 1u : 0u;
+    const uint32_t validMask = target == RRV_ADDR(0x00295e38u) ? 1u : 0u;
     emit(Event::ControlRegisters, id, pair32(target, s0), pair32(s1, validMask));
     emit(Event::ControlS7, id, s7, validMask);
     emit(Event::ControlByte, id, pair32(address, value), available ? 1u : 0u);

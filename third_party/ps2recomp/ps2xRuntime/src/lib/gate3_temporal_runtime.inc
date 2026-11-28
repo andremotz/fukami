@@ -5,6 +5,7 @@
 #include <windows.h>
 #else
 #include <sys/resource.h>
+#include "rrv_edition.h"  // RRV_ADDR / RRV_GP (game edition profile)
 #endif
 namespace ps2_syscalls {
     void gate3DeliverTemporal(uint8_t*, R5900Context*, PS2Runtime*);
@@ -457,7 +458,7 @@ void PS2Runtime::gate3ConfigureTemporalV1(const rrv::guest_time::TemporalProfile
         if(event.kind==rrv::guest_time::EventKind::VBlankStart){
             const uint8_t* ram=m_memory.getRDRAM();
             const auto load=[ram](uint32_t address){uint32_t value;std::memcpy(&value,ram+address,4);return value;};
-            const uint32_t phase=load(0x334E94u), cursor=load(0x3348ACu);
+            const uint32_t phase=load(RRV_ADDR(0x334E94u)), cursor=load(RRV_ADDR(0x3348ACu));
             const bool valid=cursor!=0u && (cursor&3u)==0u && cursor<=0x01FFFFF8u;
             const int32_t script=valid ? int32_t(load(cursor)) : -1, step=valid ? int32_t(load(cursor+4u)) : -1;
             static uint32_t lastPhase=UINT32_MAX; static int32_t lastScript=INT32_MIN,lastStep=INT32_MIN;

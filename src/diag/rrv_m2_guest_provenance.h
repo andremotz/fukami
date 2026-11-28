@@ -8,14 +8,15 @@
 #include "rrv_m2_causal_trace.h"
 
 #include <cstdint>
+#include "rrv_edition.h"  // RRV_ADDR / RRV_GP (game edition profile)
 
 namespace rrv::m2guest
 {
 constexpr uint64_t kUnknownId = 0u;
-constexpr uint32_t kSourceRangeStart = 0x00347bb0u;
+constexpr uint32_t kSourceRangeStart = RRV_ADDR(0x00347bb0u);
 constexpr uint32_t kSourceRangeBytes = 320u;
-constexpr uint32_t kHelperInput20Address = 0x00346fa0u;
-constexpr uint32_t kHelperInput50Address = 0x00346fd0u;
+constexpr uint32_t kHelperInput20Address = RRV_ADDR(0x00346fa0u);
+constexpr uint32_t kHelperInput50Address = RRV_ADDR(0x00346fd0u);
 constexpr uint32_t kHelperInputWatchBytes = 8u;
 
 // Serialized through m2causal::event() as fixed-width records 96 onward.

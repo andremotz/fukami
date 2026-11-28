@@ -1,0 +1,8 @@
+# USA -> PAL gp-relative offsets used by Fukami's hand-written sources (read from PAL instructions, see docs/pal).
+# Columns: usa pal where
+usa	pal	where
+0x6320	0x6148	src/hle/spu2.cpp: SPU2 remote phase variable (PAL 0x296d4c -> beq -> sceSpu2Remote)
+0x5c80	0x5a80	Kernel/Syscalls/Interrupt.cpp: sceGsSyncV state (PAL 0x2c5464)
+-22056	-21536	src/product/patches.cpp
+-22668	-22156	src/product/patches.cpp (written as 4294944628u)
+-22396	-21884	src/product/patches.cpp (written as 4294944900u)
