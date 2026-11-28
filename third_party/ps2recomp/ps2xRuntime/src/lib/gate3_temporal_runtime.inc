@@ -205,7 +205,7 @@ struct Gate3RealtimePacerV1;
 Gate3RealtimePacerV1& gate3RealtimePacerV1();
 struct Gate3RealtimePacerV1 {
     using Clock=std::chrono::steady_clock;
-    static constexpr uint64_t kPeriodNum=1001000000000ull, kPeriodDen=60000ull; // ns = n*num/den
+    static constexpr uint64_t kPeriodNum=rrv::guest_time::kFieldNanosNum, kPeriodDen=rrv::guest_time::kFieldNanosDen; // ns = n*num/den (NTSC 1001e9/60000, PAL 1e9/50)
     static constexpr uint64_t kLockPeriodNum=kPeriodNum/1000*996; // the cap: 0.4 % less
     static constexpr uint64_t kLockWindow=240; // starts over which "held by the display" is judged
     static constexpr uint64_t kLockLead=3; // periods a start may be behind its deadline: the frames the pipeline holds
@@ -265,8 +265,8 @@ struct Gate3RealtimePacerV1 {
         if(const char* c=std::getenv("RRV_GATE3_REALTIME_PRECISE");c&&c[0]=='0'&&!c[1])precise=false;
         if(const char* c=std::getenv("RRV_DISPLAY_LOCK");c&&c[0]=='1'&&!c[1]){lock=true;held=true;tries=1;periodNum=kLockPeriodNum;}
         if(!enabled)return;
-        std::fprintf(stderr,"[gate3] real-time pacing: 60000/1001 effective starts per host second, catch-up %lld ms, spin %ld ms\n",
-            (long long)std::chrono::duration_cast<std::chrono::milliseconds>(catchup).count(),spinMs);
+        std::fprintf(stderr,"[gate3] real-time pacing: %s effective starts per host second, catch-up %lld ms, spin %ld ms\n",
+            rrv::guest_time::kVideoStandardName,(long long)std::chrono::duration_cast<std::chrono::milliseconds>(catchup).count(),spinMs);
         if(lock)std::fprintf(stderr,"[gate3] display lock: the pacer caps the game at %.2f starts per host second; the display's sync paces it\n",
             double(kPeriodDen)*1e9/double(kLockPeriodNum));
         if(fastForward)std::fprintf(stderr,"[gate3] fast-forward: unpaced until start %llu\n",(unsigned long long)fastForward);

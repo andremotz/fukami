@@ -7,15 +7,13 @@
 #include <queue>
 #include <vector>
 
+#include "rrv_video_standard.h"
+
 namespace rrv::guest_time {
 
-// Exact NTSC-interlaced candidate: 294912000 EE cycles/s, 60000/1001
-// fields/s, 525 lines/interlaced frame (262.5 lines/field). All three video
+// Exact interlaced video clock of the build's edition (rrv_video_standard.h):
+// NTSC 60000/1001 or PAL 50 fields/s at 294912000 EE cycles/s. All three video
 // offsets reduce to /125 cycle.
-constexpr uint32_t kCycleDenominator = 125;
-constexpr uint64_t kFieldPeriodNumerator = 615014400;
-constexpr uint64_t kFieldOffsetNumerator = 8200192;  // 3.5 lines
-constexpr uint64_t kEndOffsetNumerator = 52715520;   // 22.5 lines
 
 struct RationalCycle {
   uint64_t cycle;
