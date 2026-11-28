@@ -12,14 +12,14 @@
 |---|---|---|---|---|
 | WI-01 | Record a pad session and a reference capture of the PAL race | – | – | done (scripted, deterministic) |
 | WI-02 | Measure the PAL video mode and the pacing mismatch | 0003 | WI-01 | done: PAL runs 19.9 % fast |
-| WI-03 | Verify host-side scale, AA and filtering on PAL | 0002, 0005 | – | partly: headless runs use scale 4 without artefacts; AA/filter matrix open |
-| WI-04 | Verify and enable widescreen and draw distance on PAL | 0002, 0005 | WI-01 | done for races (same lap clock); intro/menu views not yet looked at |
-| WI-05 | Prove PAL addresses for car builder (CAR_LOD, CAR_ZTIE, NATIVE_BUILDER) | 0002 | WI-01 | partly: addresses wrapped; LOD/z-tie run under RRV_EDITION_UNPROVEN=1 without errors but stay refused; native builder does not engage on PAL (falls back) |
+| WI-03 | Verify host-side scale, AA and filtering on PAL | 0002, 0005 | – | done: headless scale 1/2/4, bilinear, aniso 16, AA1 off; no artefacts at 2x/4x (1x is aliased); the game shows 448 lines on PAL too (DISPLAY DH=448, DY=106), so nothing is cropped; 119 fields/s unpaced at every scale (guest-bound). FXAA/CAS act only on the window, not in captures: not capture-verified |
+| WI-04 | Verify and enable widescreen and draw distance on PAL | 0002, 0005 | WI-01 | done: races (same lap clock); menus at 16:9 widen the 3D views (city fly-by, car select, race start) without artefacts, 2D menu art stays 4:3 and is stretched as on USA; the screens before the intro (language select, still image) are byte-identical at 4:3 and 16:9 |
+| WI-05 | Prove PAL addresses for car builder (CAR_LOD, CAR_ZTIE, NATIVE_BUILDER) | 0002 | WI-01 | done: addresses proven from PAL instructions; the PAL native manifest lacked the builder hook (added); builder verify 706,349 comparisons, 0 mismatches; builder on: frames bit-identical; LOD x4 and z-tie 64 keep the game state identical; refusal removed |
 | WI-06 | Prove PAL gp offsets for FAST_UNPACK; enable NATIVE_HOT | 0002 | WI-01 | done: unpack verify 0 mismatches; native hot frames bit-identical |
 | WI-07 | Edition-aware pacing in the runtime (50 Hz / 59.94 Hz) | 0003 | WI-02 | done: 49.996 starts/s, WAV 223.96 s for 11200 fields |
-| WI-14 | Research: "PAL60" – run the PAL game at 59.94 Hz with correct speed | 0003 | WI-07 | findings in RESEARCH.md; blocked on a USA reference |
+| WI-14 | Research: "PAL60" – run the PAL game at 59.94 Hz with correct speed | 0003 | WI-07 | research done: 1/50 is 10 data words read at 11 sites in 8 functions (RESEARCH.md); integer steps need the USA ELF |
 | WI-08 | HUD at 4:3 in widescreen (pillarboxed 2D) | 0005 | WI-04 | done: exists upstream (hud = race/fixed), checked in a PAL race |
-| WI-09 | Research spike: render-only frame interpolation | 0004 | WI-07 | design notes in RESEARCH.md; no code |
+| WI-09 | Research spike: render-only frame interpolation | 0004 | WI-07 | research done: feasible only by re-running VU1 with interpolated matrices; several weeks; not recommended now (RESEARCH.md) |
 | WI-10 | Edition profile generator and literal→name refactor | 0001 | – | done (RRV_ADDR, compile-time lookup; USA text round trip) |
 | WI-11 | App: PAL disc recognition and first-launch extraction | 0001 | WI-10 | done (disc-extract on the user's .cue/.bin: ok, 9 files verified) |
 | WI-12 | Upstream: maintainer issue, then PR | 0001 | WI-10, WI-11 | open (needs the owner's go) |

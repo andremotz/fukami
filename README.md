@@ -67,8 +67,8 @@ game files and will not link to them.
 
 - Supported are the USA release (`SLUS_200.02`) and, on this fork, the European release (`SCES_500.00`); the app checks
   the disc's SHA-256 hashes. Other releases (e.g. Japan) are not supported.
-- PAL: car LOD and the car depth tie are refused; widescreen in the intro and menus is not yet checked. Open items:
-  [docs/pal/WORK_ITEMS.md](docs/pal/WORK_ITEMS.md).
+- PAL: all enhancements run, including car LOD, the car depth tie and the native car builder. In widescreen the 2D menus
+  are stretched, as on USA. Open items: [docs/pal/WORK_ITEMS.md](docs/pal/WORK_ITEMS.md).
 - A long live session with many cars on screen stalled in one early test (a replay of the same session ran fine);
   the cause is not identified yet.
 - Steam Deck: the first 10-15 seconds of a race (the start area) can dip below 60 fps, mostly with scenery draw distance above 0 (the default). The start sections draw many more course strips than the rest of the lap; this is the game's own data, not a setting you can fix.

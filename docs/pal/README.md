@@ -12,11 +12,10 @@ This branch runs the European release of Ridge Racer V (SCES-50000, boot file `S
 - Native hot functions: bit-identical frames against the generated code in a race replay.
 - The app recognises and unpacks the PAL disc.
 
-**What is off on PAL:**
-- Car LOD
-- Car depth tie
+- Car LOD and the car depth tie: their addresses are proven from PAL instructions. In a race replay the game state is identical, and only the cars are drawn differently.
+- Native car vertex builder: 706,349 comparisons against the generated code with 0 mismatches. With the builder on, the frames are bit-identical.
 
-Their guest addresses are not yet proven for PAL, so the build refuses those switches and writes a log line (see [ADR-0002](adr/0002-address-bound-enhancements-per-edition.md)). `RRV_EDITION_UNPROVEN=1` overrides the refusal for testing. The native car vertex builder falls back to the generated code on PAL: it is not engaged, and nothing differs.
+Nothing is off on PAL any more. In widescreen the 2D menus keep their 4:3 artwork and are stretched, as in the USA build.
 
 ## You need
 

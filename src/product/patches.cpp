@@ -394,25 +394,6 @@ static void patch_0x21fdd8(uint8_t*, R5900Context* ctx, PS2Runtime* runtime) {
     ctx->pc = GPR_U32(ctx, 31);   // jr $ra
 }
 
-// ADR-0002 (docs/pal/adr): an enhancement that hooks guest code runs on another edition only once its
-// addresses are proven there. On PAL, car LOD and car depth tie are not proven yet (func_226EB0 and
-// func_227298 are mapped, not hash-proven): their switches are refused with a log line, unless
-// RRV_EDITION_UNPROVEN=1 (for verifying them, e.g. with RRV_RR5_NATIVE_BUILDER_VERIFY=1).
-static bool rrvEditionAllows(const char* var) {
-    if constexpr (rrv::edition::kPal) {
-        const char* unproven = std::getenv("RRV_EDITION_UNPROVEN");
-        if (unproven && unproven[0] == '1') {
-            std::fprintf(stderr, "[rr5-enhance] %s on the PAL edition: addresses unproven, enabled by "
-                                 "RRV_EDITION_UNPROVEN=1\n", var);
-            return true;
-        }
-        std::fprintf(stderr, "[rr5-enhance] %s is not available for the PAL edition yet (guest addresses not "
-                             "proven); ignored\n", var);
-        return false;
-    }
-    return true;
-}
-
 // 0x2c3000 — sceGsResetGraph: enable the CRT read-circuit (PMODE) the upstream
 // runtime never sets.  The runtime's ps2_stubs::sceGsResetGraph configures the
 // display by hand-building a GIF A+D packet that writes PMODE/SMODE2/DISPFB/
@@ -3571,7 +3552,7 @@ void registerPatches(PS2Runtime& runtime)
     // stubbed IPU/stream completion; always registered (no host env input).
     runtime.registerFunction(RRV_ADDR(0x29A508u), patch_0x29a508);
 
-    if (const char* e = std::getenv("RRV_RR5_CAR_LOD"); e && e[0] && rrvEditionAllows("RRV_RR5_CAR_LOD")) {
+    if (const char* e = std::getenv("RRV_RR5_CAR_LOD"); e && e[0]) {
         const float factor = std::strcmp(e, "best") == 0 ? 1e30f : std::strtof(e, nullptr);
         g_lod226EB0Orig = runtime.hasFunction(RRV_ADDR(0x226EB0u)) ? runtime.lookupFunction(RRV_ADDR(0x226EB0u)) : nullptr;
         if (g_lod226EB0Orig && factor > 1.0f) {
@@ -3600,7 +3581,7 @@ void registerPatches(PS2Runtime& runtime)
         }
     }
 
-    if (const char* e = std::getenv("RRV_RR5_CAR_ZTIE"); e && e[0] && rrvEditionAllows("RRV_RR5_CAR_ZTIE")) {
+    if (const char* e = std::getenv("RRV_RR5_CAR_ZTIE"); e && e[0]) {
         const long units = std::strtol(e, nullptr, 10);
         if (units >= 1 && units <= 4096 && runtime.hasFunction(RRV_ADDR(0x222D98u)) && runtime.hasFunction(RRV_ADDR(0x222AD0u)) &&
             runtime.hasFunction(RRV_ADDR(0x222D60u))) {
