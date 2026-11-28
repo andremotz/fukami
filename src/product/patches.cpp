@@ -395,8 +395,8 @@ static void patch_0x21fdd8(uint8_t*, R5900Context* ctx, PS2Runtime* runtime) {
 }
 
 // ADR-0002 (docs/pal/adr): an enhancement that hooks guest code runs on another edition only once its
-// addresses are proven there. On PAL, car LOD, car depth tie and the native hot functions (with the native
-// car builder) are not proven yet: their switches are refused with a log line, unless
+// addresses are proven there. On PAL, car LOD and car depth tie are not proven yet (func_226EB0 and
+// func_227298 are mapped, not hash-proven): their switches are refused with a log line, unless
 // RRV_EDITION_UNPROVEN=1 (for verifying them, e.g. with RRV_RR5_NATIVE_BUILDER_VERIFY=1).
 static bool rrvEditionAllows(const char* var) {
     if constexpr (rrv::edition::kPal) {
@@ -3736,7 +3736,7 @@ void registerPatches(PS2Runtime& runtime)
         }
     }
 
-    if (const char* e = std::getenv("RRV_RR5_NATIVE_HOT"); e && e[0] && e[0] != '0' && rrvEditionAllows("RRV_RR5_NATIVE_HOT"))
+    if (const char* e = std::getenv("RRV_RR5_NATIVE_HOT"); e && e[0] && e[0] != '0')
         rrv_native::registerAll(runtime);
 
     if (const char* e = std::getenv("RRV_P39_EULER"); e && e[0] && e[0] != '0') {

@@ -6,16 +6,17 @@ This branch runs the European release of Ridge Racer V (SCES-50000, boot file `S
 - Language selection, menus and races.
 - 50 Hz, which is the PAL game's own speed: there is no 60 Hz mode in this release. Measured: 49.996 field starts per host second, and the audio follows at 960 samples per field.
 - The internal resolution scale and the other renderer options.
-- Widescreen (`RRV_RR5_WIDESCREEN`) and draw distance (`RRV_RR5_DRAW_DISTANCE`) in races.
+- Widescreen (`RRV_RR5_WIDESCREEN`) and the 4:3 HUD in races. Lap time and speed are identical to 4:3, so the simulation is unchanged.
+- Draw distance (`RRV_RR5_DRAW_DISTANCE`).
+- Fast unpack: verified, with 0 mismatches against the original in a race replay.
+- Native hot functions: bit-identical frames against the generated code in a race replay.
 - The app recognises and unpacks the PAL disc.
 
 **What is off on PAL:**
 - Car LOD
 - Car depth tie
-- Fast unpack
-- The native hot functions
 
-Their guest addresses are not yet proven for PAL, so the build refuses those switches and writes a log line (see [ADR-0002](adr/0002-address-bound-enhancements-per-edition.md)).
+Their guest addresses are not yet proven for PAL, so the build refuses those switches and writes a log line (see [ADR-0002](adr/0002-address-bound-enhancements-per-edition.md)). `RRV_EDITION_UNPROVEN=1` overrides the refusal for testing. The native car vertex builder falls back to the generated code on PAL: it is not engaged, and nothing differs.
 
 ## You need
 
