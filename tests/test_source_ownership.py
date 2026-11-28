@@ -25,6 +25,14 @@ ACCOUNTED_MANIFEST_SHA256 = "a9fd33a838cb623f07153cfbeb11f3a7b729e371511beead8de
 # The game code is derived from the user's own ELF: a public checkout has it only after
 # scripts/fukami_generate.py, so the checks on the generated tree skip when it is absent.
 HAVE_GENERATED = (GEN / "output").is_dir()
+# Another edition's generation (scripts/fukami_generate.py --edition <id>) is bound to the reference
+# manifests of config/editions/<id>/ instead.
+_EDITION = (json.loads((GEN / "source-manifest.json").read_text()).get("edition", "usa")
+            if (GEN / "source-manifest.json").is_file() else "usa")
+if _EDITION != "usa":
+    _edition = json.loads((ROOT / "config/editions" / _EDITION / "edition.json").read_text())
+    ACCOUNTED_MANIFEST_SHA256 = json.loads((ROOT / _edition["references"] / "source-manifest.json").read_text())[
+        "accounted_generation_manifest"]["sha256"]
 NEEDS_GENERATED = unittest.skipUnless(HAVE_GENERATED, "generated game code is absent (run scripts/fukami_generate.py)")
 
 

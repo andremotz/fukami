@@ -24,7 +24,8 @@ def wrapper(text: str) -> str:
 
 class WaitIdleTests(unittest.TestCase):
     def setUp(self):
-        self.src = PATCHES.read_text()
+        # Guest addresses are written RRV_ADDR(<USA value>) (src/edition/rrv_edition.h); test the USA text.
+        self.src = re.sub(r"RRV_ADDR\((0x[0-9A-Fa-f]+u?)\)", r"\1", PATCHES.read_text())
 
     def test_wrapper_defined_before_and_registered_once_in_register_patches(self):
         s = self.src
