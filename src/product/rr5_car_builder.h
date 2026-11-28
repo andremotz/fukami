@@ -51,8 +51,8 @@ namespace rrv_car {
 
 constexpr uint32_t kSprBase = PS2_SCRATCHPAD_BASE;
 constexpr uint32_t kSprSize = PS2_SCRATCHPAD_SIZE;
-constexpr uint32_t kJumpTable = 0x31E930u;  // 17 handler addresses, indexed by block type
-constexpr uint32_t kColorTable = 0x1DE64A0u; // one RGBA quadword per block type (types 10..16)
+constexpr uint32_t kJumpTable = RRV_ADDR(0x31E930u);  // 17 handler addresses, indexed by block type
+constexpr uint32_t kColorTable = RRV_ADDR(0x1DE64A0u); // one RGBA quadword per block type (types 10..16)
 constexpr uint32_t kMaxBlocks = 512u;
 
 // Guest instructions between two points of the generated function, counted from its listing
@@ -76,17 +76,17 @@ struct Shape
 };
 // Types 1..9, then the shared handler of types 10..16.
 constexpr Shape kShapes[11] = {
-    {0x22316Cu, 0x10, 0x10, 0x00, 1, 1, 10, 7, 2}, // type 0: quadwords copied through (no vertices)
-    {0x2231BCu, 0x0A, 0x0A, 0x10, 2, 1, 25, 26, 2},
-    {0x22328Cu, 0x10, 0x10, 0x00, 2, 1, 31, 33, 2},
-    {0x223390u, 0x0E, 0x0E, 0x10, 3, 1, 32, 34, 2},
-    {0x22349Cu, 0x10, 0x10, 0x00, 3, 1, 35, 38, 2},
-    {0x2235C4u, 0x12, 0x11, 0x00, 3, 1, 36, 39, 2},
-    {0x2236F4u, 0x10, 0x10, 0x20, 3, 2, 44, 43, 2},
-    {0x223858u, 0x12, 0x11, 0x20, 3, 2, 45, 44, 2},
-    {0x2239C4u, 0x10, 0x10, 0x30, 3, 2, 45, 43, 2},
-    {0x223B2Cu, 0x10, 0x10, 0x40, 3, 2, 44, 43, 2},
-    {0x223C90u, 0x0A, 0x0A, 0x10, 3, 1, 28, 26, 0},
+    {RRV_ADDR(0x22316Cu), 0x10, 0x10, 0x00, 1, 1, 10, 7, 2}, // type 0: quadwords copied through (no vertices)
+    {RRV_ADDR(0x2231BCu), 0x0A, 0x0A, 0x10, 2, 1, 25, 26, 2},
+    {RRV_ADDR(0x22328Cu), 0x10, 0x10, 0x00, 2, 1, 31, 33, 2},
+    {RRV_ADDR(0x223390u), 0x0E, 0x0E, 0x10, 3, 1, 32, 34, 2},
+    {RRV_ADDR(0x22349Cu), 0x10, 0x10, 0x00, 3, 1, 35, 38, 2},
+    {RRV_ADDR(0x2235C4u), 0x12, 0x11, 0x00, 3, 1, 36, 39, 2},
+    {RRV_ADDR(0x2236F4u), 0x10, 0x10, 0x20, 3, 2, 44, 43, 2},
+    {RRV_ADDR(0x223858u), 0x12, 0x11, 0x20, 3, 2, 45, 44, 2},
+    {RRV_ADDR(0x2239C4u), 0x10, 0x10, 0x30, 3, 2, 45, 43, 2},
+    {RRV_ADDR(0x223B2Cu), 0x10, 0x10, 0x40, 3, 2, 44, 43, 2},
+    {RRV_ADDR(0x223C90u), 0x0A, 0x0A, 0x10, 3, 1, 28, 26, 0},
 };
 inline const Shape &shapeOf(uint32_t type) { return kShapes[type < 10u ? type : 10u]; }
 
@@ -621,7 +621,7 @@ inline void storeRegs(R5900Context *ctx, const Regs &r)
     // The last branch the loop executes is the BEQZ at 0x223D74 (taken to the next block, or not
     // taken after the last one).
     ctx->in_delay_slot = false;
-    ctx->branch_pc = 0x223D74u;
+    ctx->branch_pc = RRV_ADDR(0x223D74u);
 }
 
 // RRV_RR5_NATIVE_BUILDER_VERIFY: what the native loop computed for the blocks the generated code

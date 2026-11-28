@@ -395,10 +395,17 @@ static void patch_0x21fdd8(uint8_t*, R5900Context* ctx, PS2Runtime* runtime) {
 }
 
 // ADR-0002 (docs/pal/adr): an enhancement that hooks guest code runs on another edition only once its
-// addresses are proven there. Car LOD, car depth tie, fast unpack and the native hot functions (with the
-// native car builder) are not yet proven for PAL: their switches are refused with a log line.
+// addresses are proven there. On PAL, car LOD, car depth tie and the native hot functions (with the native
+// car builder) are not proven yet: their switches are refused with a log line, unless
+// RRV_EDITION_UNPROVEN=1 (for verifying them, e.g. with RRV_RR5_NATIVE_BUILDER_VERIFY=1).
 static bool rrvEditionAllows(const char* var) {
     if constexpr (rrv::edition::kPal) {
+        const char* unproven = std::getenv("RRV_EDITION_UNPROVEN");
+        if (unproven && unproven[0] == '1') {
+            std::fprintf(stderr, "[rr5-enhance] %s on the PAL edition: addresses unproven, enabled by "
+                                 "RRV_EDITION_UNPROVEN=1\n", var);
+            return true;
+        }
         std::fprintf(stderr, "[rr5-enhance] %s is not available for the PAL edition yet (guest addresses not "
                              "proven); ignored\n", var);
         return false;
@@ -2986,7 +2993,7 @@ bool rrvUnpack(uint8_t* rdram, R5900Context* ctx, RrvUnpackResult& r) {
         if (!p) { bad = true; return 0; }
         return *p;
     };
-    auto reset = [&] { put(0x6B04, 0); put(0x6B00, 0); };
+    auto reset = [&] { put(RRV_GP(0x6B04), 0); put(RRV_GP(0x6B00), 0); };
     uint32_t s0 = GPR_U32(ctx, 4), s1 = GPR_U32(ctx, 5);
     const uint32_t s5 = GPR_U32(ctx, 6), a3in = GPR_U32(ctx, 7), t0 = GPR_U32(ctx, 8);
     const uint32_t src0 = s0;
@@ -2997,31 +3004,31 @@ bool rrvUnpack(uint8_t* rdram, R5900Context* ctx, RrvUnpackResult& r) {
         return r.ok;
     };
     if (s0 == s5 && s5 != 0) return done(s1);
-    if (get(0x5B70) == s5 && s5 != 0) return done(s1);
-    const uint32_t t5 = get(0x6B04);
-    uint32_t s6 = get(0x5B6C), s7, t4, s3, s4, fp;
+    if (get(RRV_GP(0x5B70)) == s5 && s5 != 0) return done(s1);
+    const uint32_t t5 = get(RRV_GP(0x6B04));
+    uint32_t s6 = get(RRV_GP(0x5B6C)), s7, t4, s3, s4, fp;
     if (t5 == 0) {
         s6 = rd8(s0++);
         s7 = (1u << (s6 & 31u)) - 1u;
         t4 = 1u << ((16u - s6) & 31u);
-        put(0x5B6C, s6); put(0x5B68, s7); put(0x5B64, t4);
-        s3 = rd8(s0++); put(0x5B60, s3);
+        put(RRV_GP(0x5B6C), s6); put(RRV_GP(0x5B68), s7); put(RRV_GP(0x5B64), t4);
+        s3 = rd8(s0++); put(RRV_GP(0x5B60), s3);
         uint32_t a2 = 0, a1 = 0;
         for (uint32_t i = 0; i < 4; ++i) a2 += rd8(s0++) << (i * 8u);
-        put(0x5B5C, a2);
+        put(RRV_GP(0x5B5C), a2);
         for (uint32_t i = 0; i < 4; ++i) a1 += rd8(s0++) << (i * 8u);
         fp = s1 + a2; s4 = s0 + a1;
-        put(0x5B58, a1); put(0x5B54, s4); put(0x5B50, fp);
-        if (!(s6 - 1u < 14u) || s3 != 8u || a2 != a3in || a1 != t0 - 10u) { put(0x6B00, 1); return done(s1); }
-        if (get(0x6B00) != 0) put(0x6B00, 0xFFFFFFFFu);
+        put(RRV_GP(0x5B58), a1); put(RRV_GP(0x5B54), s4); put(RRV_GP(0x5B50), fp);
+        if (!(s6 - 1u < 14u) || s3 != 8u || a2 != a3in || a1 != t0 - 10u) { put(RRV_GP(0x6B00), 1); return done(s1); }
+        if (get(RRV_GP(0x6B00)) != 0) put(RRV_GP(0x6B00), 0xFFFFFFFFu);
     } else {
-        s7 = get(0x5B68); t4 = get(0x5B64); s3 = get(0x5B60); s4 = get(0x5B54); fp = get(0x5B50);
-        s0 = get(0x5B78); s1 = get(0x5B74);
+        s7 = get(RRV_GP(0x5B68)); t4 = get(RRV_GP(0x5B64)); s3 = get(RRV_GP(0x5B60)); s4 = get(RRV_GP(0x5B54)); fp = get(RRV_GP(0x5B50));
+        s0 = get(RRV_GP(0x5B78)); s1 = get(RRV_GP(0x5B74));
         r.base = s1;
     }
-    put(0x6B04, t5 + 1u);
+    put(RRV_GP(0x6B04), t5 + 1u);
     const auto shortInput = [&] { return s5 != 0 && s5 - (s3 * 16u + 1u) < s0; };
-    if (shortInput()) { put(0x5B78, s0); put(0x5B70, s5); put(0x5B74, s1); return done(s1); }
+    if (shortInput()) { put(RRV_GP(0x5B78), s0); put(RRV_GP(0x5B70), s5); put(RRV_GP(0x5B74), s1); return done(s1); }
     const uint32_t a3 = s7 + 1u;
     // Host-speed path (2026-10-05: the byte-at-a-time loop below took 115 ms for
     // the 3.4 MB boot pack on the Steam Deck, a visible hitch in real time).
@@ -3128,7 +3135,7 @@ bool rrvUnpack(uint8_t* rdram, R5900Context* ctx, RrvUnpackResult& r) {
             // The slow loop's order: a flag-byte reset is overwritten by nothing later, so one reset at the end is
             // the same state (reset only clears two words; saveState writes three others).
             if (resetState) reset();
-            if (saveState) { put(0x5B78, s0); put(0x5B70, s5); put(0x5B74, s1); }
+            if (saveState) { put(RRV_GP(0x5B78), s0); put(RRV_GP(0x5B70), s5); put(RRV_GP(0x5B74), s1); }
             r.data = scratch.data(); r.size = s1 - base;
             return done(s1);
         }
@@ -3155,7 +3162,7 @@ bool rrvUnpack(uint8_t* rdram, R5900Context* ctx, RrvUnpackResult& r) {
             if (bad) return done(s1);
             if (!(s0 < s4) || !(s1 < fp)) { reset(); return done(s1); }
         }
-        if (shortInput()) { put(0x5B78, s0); put(0x5B70, s5); put(0x5B74, s1); return done(s1); }
+        if (shortInput()) { put(RRV_GP(0x5B78), s0); put(RRV_GP(0x5B70), s5); put(RRV_GP(0x5B74), s1); return done(s1); }
     }
 }
 
@@ -3706,7 +3713,7 @@ void registerPatches(PS2Runtime& runtime)
         }
     }
 
-    if (const char* e = std::getenv("RRV_RR5_FAST_UNPACK"); e && e[0] && e[0] != '0' && rrvEditionAllows("RRV_RR5_FAST_UNPACK")) {
+    if (const char* e = std::getenv("RRV_RR5_FAST_UNPACK"); e && e[0] && e[0] != '0') {
         g_unpack221D68Orig = runtime.hasFunction(RRV_ADDR(0x221D68u)) ? runtime.lookupFunction(RRV_ADDR(0x221D68u)) : nullptr;
         if (g_unpack221D68Orig) {
             g_unpackMode = std::strcmp(e, "verify") == 0 ? 2 : 1;
