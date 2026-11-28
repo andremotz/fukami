@@ -40,6 +40,7 @@
 #include <thread>
 #include <unistd.h>
 #include <vector>
+#include "rrv_edition.h"  // the build's game edition (ELF name, folders)
 
 extern char **environ;
 
@@ -243,7 +244,7 @@ bool setUpDisc(const fs::path &support, const fs::path &disc, const std::vector<
         if (isChd(entry.path()))
             candidates.push_back(entry.path());
     const std::string intro =
-        "Fukami needs your own copy of Ridge Racer V (USA, SLUS-20002) as a CHD file, or a .cue/.bin pair. It unpacks the game files "
+        std::string("Fukami needs your own copy of ") + rrv::edition::kTitle + " as a CHD file, or a .cue/.bin pair. It unpacks the game files "
         "once (about " +
         std::to_string((fukami::disc::requiredBytes() + 999999) / 1000000) + " MB) into " + support.string() +
         ". You can delete the disc image afterwards.";
@@ -336,9 +337,9 @@ void launchFromApp(const fs::path &exe, const fs::path &root, const std::vector<
 {
     const fs::path resources = root / "share";
     const fs::path support = supportDirectory();
-    const fs::path disc = support / "disc";
+    const fs::path disc = support / rrv::edition::kDiscFolder;
     const fs::path ini = support / "fukami.ini";
-    const fs::path mc = support / "mc";
+    const fs::path mc = support / rrv::edition::kCardFolder;
     std::error_code ec;
     fs::create_directories(support, ec);
     // PCSX2 (in the GS bridge) keeps its data under $XDG_CONFIG_HOME/PCSX2 and
@@ -412,7 +413,7 @@ void launchFromApp(const fs::path &exe, const fs::path &root, const std::vector<
     envp.push_back(nullptr);
 
     std::string exePath = exe.string();
-    std::string elf = (disc / "SLUS_200.02").string();
+    std::string elf = (disc / rrv::edition::kElfName).string();
     char *argv[] = {exePath.data(), elf.data(), nullptr};
 
     if (logging)

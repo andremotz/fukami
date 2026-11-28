@@ -19,6 +19,19 @@ namespace rrv::edition {
 struct AddrPair { uint64_t usa, edition; };
 struct GpPair { int64_t usa, edition; };
 
+// Identity of the build's edition, for the app (disc check, folders, messages).
+#if defined(RRV_EDITION_PAL)
+inline constexpr const char* kElfName = "SCES_500.00";
+inline constexpr const char* kTitle = "Ridge Racer V (Europe, SCES-50000)";
+inline constexpr const char* kDiscFolder = "disc-pal";  // beside the USA "disc", never mixed with it
+inline constexpr const char* kCardFolder = "mc-pal";    // PAL saves are not USA saves
+#else
+inline constexpr const char* kElfName = "SLUS_200.02";
+inline constexpr const char* kTitle = "Ridge Racer V (USA, SLUS-20002)";
+inline constexpr const char* kDiscFolder = "disc";
+inline constexpr const char* kCardFolder = "mc";
+#endif
+
 #if defined(RRV_EDITION_PAL)
 inline constexpr bool kPal = true;
 inline constexpr AddrPair kAddrMap[] = {

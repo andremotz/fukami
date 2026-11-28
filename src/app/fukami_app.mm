@@ -32,6 +32,7 @@
 #include <thread>
 #include <unistd.h>
 #include <vector>
+#include "rrv_edition.h"  // the build's game edition (ELF name, folders)
 
 extern char **environ;
 
@@ -178,7 +179,7 @@ bool setUpDisc(const fs::path &disc)
     {
         const int choice = alert(
             "Welcome to Fukami",
-            "Fukami needs your own copy of Ridge Racer V (USA, SLUS-20002) as a CHD file, or a .cue/.bin pair.\n\n"
+            std::string("Fukami needs your own copy of ") + rrv::edition::kTitle + " as a CHD file, or a .cue/.bin pair.\n\n"
             "It unpacks the game files once (about " +
                 std::to_string((fukami::disc::requiredBytes() + 999999) / 1000000) +
                 " MB) into your Application Support folder. You can delete the disc image afterwards.",
@@ -271,9 +272,9 @@ void launchFromBundle(const fs::path &exe, const fs::path &contents)
 {
     const fs::path resources = contents / "Resources";
     const fs::path support = supportDirectory();
-    const fs::path disc = support / "disc";
+    const fs::path disc = support / rrv::edition::kDiscFolder;
     const fs::path ini = support / "fukami.ini";
-    const fs::path mc = support / "mc";
+    const fs::path mc = support / rrv::edition::kCardFolder;
     std::error_code ec;
     fs::create_directories(support, ec);
 
@@ -320,7 +321,7 @@ void launchFromBundle(const fs::path &exe, const fs::path &contents)
     envp.push_back(nullptr);
 
     std::string exePath = exe.string();
-    std::string elf = (disc / "SLUS_200.02").string();
+    std::string elf = (disc / rrv::edition::kElfName).string();
     char *argv[] = {exePath.data(), elf.data(), nullptr};
 
     // The runtime's diagnostic output goes to the session logs, as with ./run.sh.

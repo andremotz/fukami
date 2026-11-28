@@ -97,8 +97,8 @@ def reference(name: str) -> Path:
 def find_elf(explicit: Path | None) -> Path:
     elf_name = EDITION["elf_name"]
     candidates = [explicit] if explicit else [
-        Path.home() / "Library/Application Support/Fukami/disc" / elf_name,
-        Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "Fukami/disc" / elf_name,
+        Path.home() / "Library/Application Support/Fukami" / EDITION.get("disc_folder", "disc") / elf_name,
+        Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "Fukami" / EDITION.get("disc_folder", "disc") / elf_name,
         ROOT / "local/rrv_boot.elf",
     ]
     for c in candidates:
