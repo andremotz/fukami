@@ -12,17 +12,17 @@
 |---|---|---|---|---|
 | WI-01 | Record a pad session and a reference capture of the PAL race | – | – | done (scripted, deterministic) |
 | WI-02 | Measure the PAL video mode and the pacing mismatch | 0003 | WI-01 | done: PAL runs 19.9 % fast |
-| WI-03 | Verify host-side scale, AA and filtering on PAL | 0002, 0005 | – | open |
-| WI-04 | Verify and enable widescreen and draw distance on PAL | 0002, 0005 | WI-01 | in progress (race passes; intro/menu open) |
-| WI-05 | Prove PAL addresses for car builder (CAR_LOD, CAR_ZTIE, NATIVE_BUILDER) | 0002 | WI-01 | open |
-| WI-06 | Prove PAL gp offsets for FAST_UNPACK; enable NATIVE_HOT | 0002 | WI-01 | open |
+| WI-03 | Verify host-side scale, AA and filtering on PAL | 0002, 0005 | – | partly: headless runs use scale 4 without artefacts; AA/filter matrix open |
+| WI-04 | Verify and enable widescreen and draw distance on PAL | 0002, 0005 | WI-01 | done for races (same lap clock); intro/menu views not yet looked at |
+| WI-05 | Prove PAL addresses for car builder (CAR_LOD, CAR_ZTIE, NATIVE_BUILDER) | 0002 | WI-01 | partly: addresses wrapped; LOD/z-tie run under RRV_EDITION_UNPROVEN=1 without errors but stay refused; native builder does not engage on PAL (falls back) |
+| WI-06 | Prove PAL gp offsets for FAST_UNPACK; enable NATIVE_HOT | 0002 | WI-01 | done: unpack verify 0 mismatches; native hot frames bit-identical |
 | WI-07 | Edition-aware pacing in the runtime (50 Hz / 59.94 Hz) | 0003 | WI-02 | done: 49.996 starts/s, WAV 223.96 s for 11200 fields |
-| WI-14 | Research: "PAL60" – run the PAL game at 59.94 Hz with correct speed | 0003 | WI-07 | open |
-| WI-08 | HUD at 4:3 in widescreen (pillarboxed 2D) | 0005 | WI-04 | open |
-| WI-09 | Research spike: render-only frame interpolation | 0004 | WI-07 | open |
+| WI-14 | Research: "PAL60" – run the PAL game at 59.94 Hz with correct speed | 0003 | WI-07 | findings in RESEARCH.md; blocked on a USA reference |
+| WI-08 | HUD at 4:3 in widescreen (pillarboxed 2D) | 0005 | WI-04 | done: exists upstream (hud = race/fixed), checked in a PAL race |
+| WI-09 | Research spike: render-only frame interpolation | 0004 | WI-07 | design notes in RESEARCH.md; no code |
 | WI-10 | Edition profile generator and literal→name refactor | 0001 | – | done (RRV_ADDR, compile-time lookup; USA text round trip) |
 | WI-11 | App: PAL disc recognition and first-launch extraction | 0001 | WI-10 | done (disc-extract on the user's .cue/.bin: ok, 9 files verified) |
-| WI-12 | Upstream: maintainer issue, then PR | 0001 | WI-10, WI-11 | open |
+| WI-12 | Upstream: maintainer issue, then PR | 0001 | WI-10, WI-11 | open (needs the owner's go) |
 | WI-13 | Upstream: macOS build gaps (Qt UI flag, FFmpeg 9, missing brew deps) | – | – | done (fixed in the scripts; clean-worktree bridge build passes) |
 
 ---
