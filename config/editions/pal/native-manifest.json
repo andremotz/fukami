@@ -208,7 +208,20 @@
    "instructions": 210
   }
  ],
- "hooks": [],
- "probes": [],
- "inc_sha256": "1aa5ded8b2590a6bd2df23209a5b1be16c55f88e67d778733ab6fff1088be404"
+ "hooks": [
+  {
+   "function": "0x222ef8",
+   "at": "0x223168",
+   "callee": "rrv_car::blockLoop",
+   "to": "0x223dcc"
+  }
+ ],
+ "probes": [
+  {
+   "function": "0x222ef8",
+   "at": "0x223dcc",
+   "callee": "rrv_car::blockLoopCheck"
+  }
+ ],
+ "inc_sha256": "03ff42309b944ce89ee8dcd2ea0ec9982f201716ccd7eb2fc5f1b751174d76ad"
 }
