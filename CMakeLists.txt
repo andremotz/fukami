@@ -28,6 +28,27 @@ endif()
 # path are brought back into a reproducible state.  The default configuration
 # is intentionally asset-free: it neither requires a user ELF nor reaches out
 # to PS2Recomp, raylib, or FetchContent.
+# Game edition (one per build; docs/pal/adr/0001). Default: the edition of the generated game code in
+# generated/rr5 (its source-manifest.json names "edition"; none means the USA release), else usa.
+set(RRV_EDITION "" CACHE STRING "Game edition: usa (SLUS-20002) or pal (SCES-50000); empty = from generated/rr5")
+if(NOT RRV_EDITION)
+    set(RRV_EDITION usa)
+    if(EXISTS "${CMAKE_SOURCE_DIR}/generated/rr5/source-manifest.json")
+        file(READ "${CMAKE_SOURCE_DIR}/generated/rr5/source-manifest.json" _rrv_manifest)
+        string(JSON _rrv_manifest_edition ERROR_VARIABLE _rrv_no_edition GET "${_rrv_manifest}" edition)
+        if(NOT _rrv_no_edition)
+            set(RRV_EDITION "${_rrv_manifest_edition}")
+        endif()
+    endif()
+endif()
+if(RRV_EDITION STREQUAL "pal")
+    # 50 Hz video clock and host pacing (src/guest-time/rrv_video_standard.h).
+    add_compile_definitions(RRV_EDITION_PAL=1 RRV_VIDEO_STANDARD_PAL=1)
+elseif(NOT RRV_EDITION STREQUAL "usa")
+    message(FATAL_ERROR "RRV_EDITION must be usa or pal, not '${RRV_EDITION}'")
+endif()
+message(STATUS "Fukami game edition: ${RRV_EDITION}")
+
 option(RRV_BUILD_DIAGNOSTIC_RUNTIME
     "Build the legacy rrv-recomp diagnostic runtime (requires local ELF and PS2Recomp)" OFF)
 option(RRV_BUILD_LEGACY_LIVE

@@ -9,7 +9,7 @@ ActionPolicies SelectedPolicies() {
             {F::Preserve,F::Preserve,S::Preserve,S::Preserve,P::Preserve,{0,0}},
             {F::Set,F::Preserve,S::Preserve,S::Preserve,P::Preserve,{0,0}}};
 }
-constexpr uint64_t kLineNumerator = 2342912;
+// kLineNumerator: one video line, rrv_video_standard.h (NTSC or PAL).
 constexpr uint64_t kRenderNumerator = 14039675, kRenderDenominator = 16777216;
 constexpr uint64_t kHDenominator = 125 * kRenderDenominator;
 }
