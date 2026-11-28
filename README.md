@@ -9,6 +9,9 @@ It is **not an emulator** and it cannot run any other game.
 > dumped from a disc you own. Fukami is not affiliated with, authorised or endorsed by Bandai Namco or Sony.
 > See [LEGAL.md](LEGAL.md).
 
+> **PAL edition (this fork):** the European release (SCES-50000) builds from the `pal` branch; see
+> [docs/pal/README.md](docs/pal/README.md).
+
 ## Features
 
 - Native 60 fps progressive output; the game's logic still sees the exact PS2 timing.
